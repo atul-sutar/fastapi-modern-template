@@ -17,7 +17,7 @@ repos:
         language: system
         pass_filenames: false
       - id: pytest
-        name: pytest
-        entry: uv run pytest
+        name: pytest with 80% coverage minimum
+        entry: uv run pytest --cov-fail-under=80
         language: system
         pass_filenames: false
