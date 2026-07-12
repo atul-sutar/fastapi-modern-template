@@ -74,3 +74,7 @@ The health check is available at `http://127.0.0.1:8000/api/v1/health`.
 ## Template scope
 
 This starter provides the service foundation. Add database migrations, authentication, background jobs, telemetry, and deployment manifests when the product requirements call for them; keeping them out of the baseline prevents unused infrastructure and credentials from becoming template baggage.
+
+## License
+
+Distributed under the [MIT License](LICENSE).
