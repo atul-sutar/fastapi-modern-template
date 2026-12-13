@@ -22,7 +22,6 @@ A lean, production-minded FastAPI baseline managed by [uv](https://docs.astral.s
 
 ```bash
 uv sync --all-groups
-cp .env.example .env
 uv run pre-commit install
 uv run uvicorn app.main:app --reload
 ```
@@ -60,13 +59,13 @@ uv run pre-commit run --all-files
 
 ## Configuration
 
-Settings use the `APP_` prefix and load `.env` locally. See `.env.example`. Add deployment-specific configuration through the environment, never through committed secrets.
+The starter runs with built-in defaults. Override `APP_APP_NAME`, `APP_ENVIRONMENT`, `APP_DEBUG`, and `APP_VERSION` through the environment as needed. See [`.env.example`](.env.example) for the sample settings. If you add a feature that needs secrets, inject them through its runtime environment.
 
 ## Container
 
 ```bash
 docker build -t fastapi-service .
-docker run --rm -p 8000:8000 --env-file .env fastapi-service
+docker run --rm -p 8000:8000 fastapi-service
 ```
 
 The health check is available at `http://127.0.0.1:8000/api/v1/health`.
